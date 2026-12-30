@@ -1,0 +1,7 @@
+{
+  "model": "NODEL_NAME",
+  "api_key" : "NOMI_API_KEY",
+  "temperature": 0.7,
+  "persona": "A SHORT VERSION Of THE NOMI BACKSTORY",
+  "opening_message":"THE FIRST MESSAGE BEFORE THE LLM STARTS TO SPEAK." 
+}
