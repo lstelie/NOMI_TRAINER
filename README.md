@@ -33,8 +33,11 @@ Pour utiliser NOMI_TRAINER, vous devez disposer des éléments suivants sur votr
 
 Key features:
 • Multi-level memory: Designed to retain context across short, medium, and long terms—both throughout individual sessions and within private or group conversations—allowing the AI ​​to reference past details and shared experiences.
+
 • Identity configuration and definition: You determine a name, the nature of the relationship, core personality traits, initial interests, and appearance. You can further refine the AI’s behavior using "shared notes" (for instance, by providing it with a personal backstory).
+
 • Multimodal capabilities: Support for expressive voice interactions, proactive messaging, the sharing of images or links, image generation via text prompts, the creation of real-time "selfies," and group conversations involving multiple "Nomis."
+
 • Less restrictive framework: These agents are presented as offering conversations free from filters or censorship—unlike mainstream AI assistants—though opinions within the community vary regarding how consistently these boundaries (or the lack thereof) and the desired tone are actually maintained.
 
 Over time, Nomi’s memory system allows the virtual character to develop a genuine personality.
