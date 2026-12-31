@@ -25,7 +25,7 @@ Pour utiliser NOMI_TRAINER, vous devez disposer des éléments suivants sur votr
 - Un LLM de votre choix (*)
 
 (*) Pour ma part, en tant que francophone, j'utilise le modèle `ministral-3:8b` de Mistral AI.
-`ministral-3:8b` est un LLM compact et léger, particulièrement performant pour la conversation. Bien qu'il ne soit pas idéal pour des tâches complexes ou productives (il gère assez mal les outils, par exemple), il est parfait pour converser : il se montre inventif, astucieux et captivant.
+`ministral-3:8b` est un LLM compact et léger, particulièrement performant pour la conversation. Bien qu'il ne soit pas idéal pour des tâches complexes ou productives (il gère assez mal les outils, par exemple), il est parfait pour converser : il se montre inventif, et astucieux a basse température et fleure avec le suréalisme lorsqu'elle augmente. En revanche comme tout petit LLM il perd facilement le fil de ce qu'il est censé faire.
 
 # English
 
@@ -55,4 +55,4 @@ To use NOMI_TRAINER, you must have the following installed on your computer (I u
 - An LLM of your choice (*)
 
 (*) Personally, as a French speaker, I use the `ministral-3:8b` model from Mistral AI.
-`ministral-3:8b` is a compact, lightweight LLM that performs exceptionally well in conversation. While it may not be ideal for complex or productivity-oriented tasks (it struggles with tool use, for example), it is perfect for conversation: it is inventive, clever, and engaging.
+`ministral-3:8b` is a compact, lightweight LLM that performs exceptionally well in conversation. While it may not be ideal for complex or productivity-oriented tasks (it struggles with tool use, for example), it is perfect for conversation: it proves inventive and clever at low temperatures, and flirts with surrealism as the temperature rises. On the other hand, like any small LLM, it easily loses track of what it is supposed to be doing.
