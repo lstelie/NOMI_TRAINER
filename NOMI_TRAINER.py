@@ -21,22 +21,21 @@ with args.config.open(encoding="utf-8") as f:
 
 TEMPERATURE = config["temperature"]
 OLLAMA_PERSONA = config["persona"]
-PRESENTATION = config["opening_message"]
-LLM = config["model"]
-API_KEY = config["api_key"]
+
+
 
 
 # ==========================================
 # 1. CONFIGURATION & PERSONA
 # ==========================================
-NOMI_API_KEY = API_KEY      # Get this from your Nomi account home > profile > integrations
-OLLAMA_MODEL = LLM          # Match a model from `ollama ls`
+NOMI_API_KEY = config["api_key"]
+OLLAMA_MODEL = config["model"]                  # Match a model from `ollama ls`
 
-MAX_CHAR_LIMIT = 800        # Set to 400 (free tier) or 800 (paid Nomi plan)
-DELAY_SECONDS = 8           # Pause between turns
-MAX_TURNS = 50              # Safety limit
-MAX_HISTORY = 15            # Messages renvoyés à Ollama (nombre impair)
-OPENING_MESSAGE =  PRESENTATION # Premier message avant le début de l'échange
+MAX_CHAR_LIMIT = config["max_char_limit"]       ##800        # Set to 400 (free tier) or 800 (paid Nomi plan)
+DELAY_SECONDS = 8                               # Pause between turns
+MAX_TURNS = config["max_turns"]                 # Safety limit
+MAX_HISTORY = config["max_history"]             #15                              # Messages renvoyés à Ollama (nombre impair)
+OPENING_MESSAGE =  config["opening_message"]    # Premier message avant le début de l'échange
 
 
 
@@ -193,7 +192,46 @@ def get_reactive_tone_cue(nomi_reply: str, turn: int) -> str:
         "[Régie de ton : adopte un ton calme, modéré, naturel et mesuré.]"
     )
 
+# ==== AJOUT MISTRAL VIBE
 
+CLASSIFY_PROMPT = """Tu es un analyseur de ton. Classifie le message suivant dans UNE seule catégorie :
+- TENDRE : affectueux, complice, rassurant, romantique
+- PIQUANT : provocateur, ironique, distant, compétitif
+- NEUTRE : informationnel, calme, ni l'un ni l'autre
+
+Réponds UNIQUEMENT par le mot : TENDRE, PIQUANT ou NEUTRE.
+
+Message : "{text}"""
+
+def classify_tone(nomi_reply: str) -> str:
+    payload = {
+        "model": OLLAMA_MODEL,
+        "messages": [{"role": "user", "content": CLASSIFY_PROMPT.format(text=nomi_reply[:500])}],
+        "stream": False,
+        "think": False,
+        "options": {
+            "temperature": 0.0,   # classification déterministe
+            "num_predict": 5,     # on veut un seul mot
+        },
+    }
+    try:
+        resp = requests.post(OLLAMA_CHAT_URL, json=payload, timeout=30)
+        resp.raise_for_status()
+        raw = resp.json()["message"]["content"].upper()
+        for tone in ("TENDRE", "PIQUANT", "NEUTRE"):
+            if tone in raw:
+                return tone
+    except requests.RequestException:
+        pass  # si la classification échoue, on retombe sur NEUTRE
+    return "NEUTRE"
+
+TONE_CUES = {
+    "TENDRE": "[Régie de ton : sois très romantique, tendre et un peu sirupeux, tout en gardant ta cohérence.]",
+    "PIQUANT": "[Régie de ton : registre plus cru, cash et familier, presque vulgaire, sans insulte gratuite.]",
+    "NEUTRE": "[Régie de ton : ton calme, modéré, naturel et mesuré.]",
+}
+
+# ==== /AJOUT MISTRAL VIBE
 
 # ==========================================
 # 6. MAIN LOOP MODIFIE GEMINI
@@ -226,7 +264,11 @@ if __name__ == "__main__":
             history.append({"role": "user", "content": nomi_reply})
 
             # Copie des derniers messages : la persona et la régie n'entrent pas dans l'historique
-            tone_cue = get_reactive_tone_cue(nomi_reply, turn)
+            # ----- MODIF MISTRAL VIBE -----------
+            # tone_cue = get_reactive_tone_cue(nomi_reply, turn)
+            tone = classify_tone(nomi_reply)
+            tone_cue = TONE_CUES[tone]
+            # ---------- /MODIF MISTRAL VIBE -------
             payload_messages = [dict(m) for m in history[-MAX_HISTORY:]]
 
             # Persona en tête du plus ancien message utilisateur conservé
