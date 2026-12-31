@@ -3,8 +3,11 @@ Les « Nomis », proposés par l'entreprise Nomi.ai, sont des agents conversatio
 
 Principales fonctionnalités :
 • Mémoire à plusieurs niveaux : conçue pour conserver le contexte à court, moyen et long terme, aussi bien au fil des sessions que dans les conversations privées ou de groupe, permettant à l'IA de faire référence à des détails passés et à des expériences partagées.
+
 • Configuration et définition de l'identité : vous déterminez un nom, la nature de la relation, les traits de personnalité fondamentaux, les centres d'intérêt initiaux et l'apparence. Vous pouvez ensuite affiner le comportement de l'IA grâce à des « notes partagées » (par exemple, en lui fournissant une histoire personnelle).
+
 • Capacités multimodales : prise en charge d'échanges vocaux expressifs, de messages proactifs, de partage d'images ou de liens, de génération d'images par instructions textuelles (prompts), de création de « selfies » en temps réel, ainsi que de conversations de groupe impliquant plusieurs « Nomis ».
+
 • Cadre moins restrictif : ces agents sont présentés comme offrant des conversations sans filtres ni censure, contrairement aux assistants IA grand public — bien que les avis au sein de la communauté divergent quant à la constance avec laquelle ces limites (ou leur absence) et le ton souhaité sont réellement maintenus.
 
 Au fil du temps, le système de mémoire de Nomi permet au personnage virtuel de développer une véritable personnalité.
