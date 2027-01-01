@@ -141,7 +141,9 @@ def ask_ollama(chat_history):
         "think": False,  # Top-level key, not inside "options"
         "options": {
             "num_predict": 220,   # 110 coupait souvent la réponse en pleine phrase
-            "num_ctx": 8192,      # mémoire de conversation
+            "top_p" : config["top_p"],  
+            "repeat_penalty" : config["repeat_penalty"],
+            "num_ctx": config["num_ctx"],           # mémoire de conversation
             "temperature": TEMPERATURE,
         },
     }
@@ -212,6 +214,9 @@ def classify_tone(nomi_reply: str) -> str:
         "options": {
             "temperature": 0.0,   # classification déterministe
             "num_predict": 5,     # on veut un seul mot
+            "top_p" : 0.9, 
+            "repeat_penalty" : 1.15,
+            "num_ctx" :  8192
         },
     }
     try:
