@@ -5,6 +5,9 @@
   "max_char_limit" : 800,
   "max_turns" : 50,
   "max_history" : 15,
+  "top_p" : 0.9, 
+  "repeat_penalty" : 1.15,
+  "num_ctx" :  8192,
   "persona": "[SITUATION] A SHORT VERSION OF THE SITUATION",
   "opening_message":"THE FIRST MESSAGE BEFORE THE LLM STARTS TO SPEAK. IMPORTAT IT SETS THE MOOD" 
 }
