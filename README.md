@@ -30,7 +30,7 @@ Pour utiliser NOMI_TRAINER, vous devez disposer des éléments suivants sur votr
 La V1.0 française est ici :
 https://github.com/lstelie/NOMI_TRAINER/blob/main/NOMI_TRAINER_RELEASE_French_V_1_0.zip
 Si tu as Ollama et python installés et fonctionnels, laisse tous les fichiers dans le même dossier, remplis les champs de config.json, et lance server.py depuis le terminal de ton Mac, une page web va se lancer dans ton navigateur par défaut, choisis dans le menu la Nomi avec laquelle tu veux parler et c'est parti.
-Pour laisser le logiciel tout gérer seul, coche "envoi automatique" en bas de base, autrement à chaque tour tu vas devoir valider la réponse générée (et dans ce cas tu peux l'éditer avant envoi)
+Pour laisser le logiciel tout gérer seul, coche "envoi automatique" en bas de page, autrement à chaque tour tu vas devoir valider la réponse générée (et dans ce cas tu peux l'éditer avant envoi)
 
 # English
 
